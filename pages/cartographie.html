@@ -10,7 +10,7 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="pourtous">
     <a href="../index.html">CartoDrone</a>
     <nav aria-label="Menu principal">
       <ul>
@@ -24,9 +24,7 @@
       </ul>
     </nav>
   </header>
-
   <main>
-    <h1>Cartographie de la parcelle par drone</h1>
 
     <!-- TODO :
       Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
@@ -34,10 +32,51 @@
       Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-cartographie.md.
     -->
-  </main>
 
+    <section class="terrain">
+      <h1>La cartographie de la parcelle par drone et GPS</h1>
+      <p>Comment passer d'un terrain à une carte exploitable : la mission, les relevés GPS et le traitement dans QGIS.</p>
+
+      <div class="medias">
+        <figure class="capsule-video">
+          <video controls>
+            <source src="../videos/carto.mp4" type="video/mp4">
+          </video>
+          <figcaption>Capsule vidéo : la cartographie de la parcelle</figcaption>
+        </figure>
+        <img src="../images/carto.jpg" width="400" height="400" alt="Agriculteur  qui pilote un drone avec son téléphone">
+      </div>
+    </section>
+
+    <div class="contenu">
+      <section class="methode">
+        <h2>Les trois étapes</h2>
+        <ol >
+        <li>
+          <h3>Planifier la mission</h3>
+          <p>Délimiter la zone, choisir la hauteur de vol et le recouvrement des photos.</p>
+        </li>
+        <li>
+          <h3>Relever les points GPS</h3>
+          <p>Placer et mesurer des points de contrôle sur la parcelle.</p>
+        </li>
+        <li>
+          <h3>Traiter et cartographier</h3>
+          <p>Assembler les données et calculer la surface dans QGIS.</p>
+        </li>
+        </ol>
+      </section>
+
+      <section class="ressource">
+        <h2>Ressource web</h2>
+        <p>Documentation officielle de QGIS pour apprendre à manipuler les cartes.</p>
+        <a class="cours" href="https://fr.wikipedia.org/wiki/Cartographie">Consulter les ressources</a>
+        <a class="bouton" href="pages/fosse.html">Voir la fosse pedologique</a>
+      </section>
+    </div>
+  </main>
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Ulrich Konan</p>
   </footer>
 </body>
 </html>

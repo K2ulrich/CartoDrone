@@ -10,7 +10,7 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="pourtous">
     <a href="../index.html">CartoDrone</a>
     <nav aria-label="Menu principal">
       <ul>
@@ -24,9 +24,7 @@
       </ul>
     </nav>
   </header>
-
   <main>
-    <h1>La fosse pédologique</h1>
 
     <!-- TODO :
       Expliquez comment réaliser une fosse pédologique et décrivez les horizons
@@ -34,10 +32,52 @@
       votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-fosse.md.
     -->
+
+    <section class="terrain">
+      <h1>La fosse pédologique</h1>
+      <p>Un trou pour lire le sol en coupe : on observe les couches, appelées horizons, et on y prélève des échantillons.</p>
+
+      <div class="medias">
+        <figure class="capsule-video">
+          <video controls>
+            <source src="../videos/fosse.mp4" type="video/mp4">
+          </video>
+          <figcaption>la réalisation de la fosse pédologique</figcaption>
+        </figure>
+        <img src="../images/fosse.jpg" width="400" height="400" alt="Fosse pédologique">
+      </div>
+    </section>
+
+    <div class="contenu">
+      <section class="methode">
+        <h2>Les trois étapes</h2>
+        <ol class="etapes">
+        <li>
+          <h3>Choisir l'emplacement</h3>
+          <p>Un endroit représentatif de la parcelle, repéré au GPS.</p>
+        </li>
+        <li>
+          <h3>Creuser la fosse</h3>
+          <p>Creuser avec soin et mesurer longueur, largeur et profondeur.</p>
+        </li>
+        <li>
+          <h3>Décrire les horizons</h3>
+          <p>Noter couleur, texture, structure et racines de chaque couche.</p>
+        </li>
+        </ol>
+      </section>
+
+      <section class="ressource">
+        <h2>Ressource web</h2>
+        <p>Fiche de description d'un profil de sol, pour apprendre à reconnaître les horizons.</p>
+        <a class="cours" href="https://fr.wikipedia.org/wiki/Profil_de_sol">Consulter les ressources</a>
+        <a class="bouton" href="pages/analyses.html">Voir les analyses du sol</a>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Ulrich Konan</p>
   </footer>
 </body>
 </html>

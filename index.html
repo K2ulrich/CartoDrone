@@ -10,7 +10,7 @@
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="pourtous">
     <a href="index.html">CartoDrone</a>
     <nav aria-label="Menu principal">
       <ul>
@@ -26,7 +26,6 @@
   </header>
 
   <main>
-    <h1>CartoDrone</h1>
 
     <!-- TODO :
       Présentez le projet et son intérêt : à quoi sert ce site, pour qui
@@ -34,10 +33,48 @@
       Donnez un accès direct aux trois catégories (cartographie, fosse,
       analyses du sol) et à l'outil de recommandation.
     -->
+    <section class="hero">
+      <div>
+        <h1>Cartographier la parcelle. Comprendre le sol. Choisir la bonne culture.</h1>
+        <p>CartoDrone réunit la cartographie par drone, la fosse pédologique et les analyses du sol dans un outil pédagogique, puis recommande aux agriculteurs les apports nécessaires.</p>
+        <a class="bouton" href="pages/cartographie.html">Voir la cartographie par drone</a>
+      </div>
+      <img src="images/droneenvol.jpg" width="400" height="400" alt="Drone agricole en vol au-dessus d'un champ vert">
+    </section>
+
+    <section class="process" >
+      <h2>Trois façons de lire le sol</h2>
+      <ul>
+        <li>
+          <article class="carte">
+            <p class="carte-numero">01</p>
+            <h3>Cartographie</h3>
+            <p>Planifier le vol, relever les points au GPS et produire la carte de la parcelle avec le drone.</p>
+            <a href="pages/cartographie.html">Découvrir la cartographie</a>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <p class="carte-numero">02</p>
+            <h3>Fosse pédologique</h3>
+            <p>Creuser, observer les horizons et prélever des échantillons à la bonne profondeur.</p>
+            <a href="pages/fosse.html">Découvrir la fosse pédologique</a>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <p class="carte-numero">03</p>
+            <h3>Analyses du sol</h3>
+            <p>Mesurer le pH, l'azote, le phosphore, le potassium et la matière organique.</p>
+            <a href="pages/analyses.html">Découvrir les analyses du sol</a>
+          </article>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Ulrich Konan</p>
   </footer>
 </body>
 </html>

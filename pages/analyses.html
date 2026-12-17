@@ -10,7 +10,7 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="pourtous">
     <a href="../index.html">CartoDrone</a>
     <nav aria-label="Menu principal">
       <ul>
@@ -26,7 +26,6 @@
   </header>
 
   <main>
-    <h1>Analyses du sol</h1>
 
     <!-- TODO :
       Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
@@ -34,10 +33,51 @@
       Ajoutez au moins un lien vers une ressource web fiable.
       Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
     -->
-  </main>
 
+    <section class="terrain">
+      <h1>Les analyses du sol</h1>
+      <p>Des mesures en laboratoire ou sur le terrain pour connaître le pH, les nutriments et la matière organique.</p>
+
+      <div class="medias">
+        <figure class="capsule-video">
+          <video controls>
+            <source src="../videos/analyse.mp4" type="video/mp4">
+          </video>
+          <figcaption>Capsule vidéo : les analyses du sol</figcaption>
+        </figure>
+        <img src="../images/analysedusol.jpeg" width="400" height="400" alt="Main gantée tenant des tubes à essai remplis de terre dans un laboratoire">
+      </div>
+    </section>
+
+    <div class="contenu">
+      <section class="methode">
+        <h2>Les trois étapes</h2>
+        <ol class="etapes">
+          <li>
+          <h3>Prélever les échantillons</h3>
+          <p>Un échantillon par horizon, bien étiqueté.</p>
+          </li>
+          <li>
+          <h3>Mesurer les paramètres</h3>
+          <p>pH, azote, phosphore, potassium, matière organique.</p>
+          </li>
+          <li>
+          <h3>Interpréter les résultats</h3>
+          <p>Comparer aux besoins des cultures.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="ressource">
+      <h2>Ressource web</h2>
+      <p>Fiche pour comprendre comment lire une analyse de sol.</p>
+      <a class="cours" href="https://fr.wikipedia.org/wiki/Analyse_de_sol">Consulter les ressources</a>
+      <a class="bouton" href="pages/recommandation.html">Voir la recommandation</a>
+      </section>
+    </div> 
+  </main>
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Ulrich Konan</p>
   </footer>
 </body>
 </html>

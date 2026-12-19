@@ -11,7 +11,7 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="pourtous">
     <a href="../index.html">CartoDrone</a>
     <nav aria-label="Menu principal">
       <ul>
@@ -27,7 +27,6 @@
   </header>
 
   <main>
-    <h1>Outil de recommandation de cultures</h1>
 
     <!-- TODO :
       L'utilisateur choisit une culture. La page lui indique :
@@ -36,10 +35,103 @@
       Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
       la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
     -->
+
+    <section class="outils-recommandation">
+      <h1>Cette culture peut-elle réussir sur mon sol ?</h1>
+      <p>Sélectionnez une culture : l'outil compare ses besoins aux résultats des analyses de la parcelle.</p>
+
+      <form id="formulaire-recommandation" class="outil" novalidate>
+        <div class="champ">
+          <label for="choix-culture">Culture</label>
+          <select id="choix-culture" name="culture" required>
+          <option value="">Choisissez une culture</option>
+          <option value="mais">Maïs</option>
+          <option value="manioc">Manioc</option>
+          <option value="tomate">Tomate</option>
+          <option value="aubergine">Aubergine</option>
+          <option value="poivron">Poivron</option>
+          <option value="chou">Chou</option>
+          <option value="carotte">Carotte</option>
+          </select>
+        </div>
+        <p class="parcelle-analysee">Parcelle analysée : <span id="info-parcelle"></span></p>
+        <p id="message-erreur" class="message-erreur" role="alert" hidden></p>
+        <button type="submit" id="bouton-calcul">Calculez les apports</button>
+      </form>
+    </section>
+
+    <section id="resultat" aria-labelledby="titre-resultat" aria-live="polite" hidden>
+      <h2 id="titre-resultat">Résultat pour <span id="resultat-culture"></span></h2>
+
+      <div id="verdict" class="verdict">
+        <p id="verdict-titre" class="verdict-titre"></p>
+        <p id="verdict-detail" class="verdict-detail"></p>
+      </div>
+
+      <h3>Éléments à ajouter</h3>
+      <div class="tableau-defilant">
+        <table>
+          <caption>Comparaison du sol et des besoins de la culture, en kg par hectare</caption>
+          <thead>
+            <tr>
+              <th scope="col">Élément</th>
+              <th scope="col">Sol (kg/ha)</th>
+              <th scope="col">Besoin (kg/ha)</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Pour la parcelle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Azote (N)</th>
+              <td id="azote-sol"></td>
+              <td id="azote-besoin"></td>
+              <td id="azote-statut"></td>
+              <td id="azote-parcelle"></td>
+            </tr>
+            <tr>
+              <th scope="row">Phosphore (P<sub>2</sub>O<sub>5</sub>)</th>
+              <td id="phosphore-sol"></td>
+              <td id="phosphore-besoin"></td>
+              <td id="phosphore-statut"></td>
+              <td id="phosphore-parcelle"></td>
+            </tr>
+            <tr>
+              <th scope="row">Potassium (K<sub>2</sub>O)</th>
+              <td id="potassium-sol"></td>
+              <td id="potassium-besoin"></td>
+              <td id="potassium-statut"></td>
+              <td id="potassium-parcelle"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="note-matiere-organique" class="note"></p>
+    </section>
+
+    <section id="fiche-culture" aria-labelledby="titre-fiche" hidden>
+      <h2 id="titre-fiche">Fiche de la culture</h2>
+      <dl class="fiche">
+        <dt>Nom scientifique</dt>
+        <dd id="fiche-nom-scientifique"></dd>
+        <dt>Rendement visé</dt>
+        <dd id="fiche-rendement"></dd>
+        <dt>pH toléré</dt>
+        <dd id="fiche-ph"></dd>
+        <dt>Matière organique minimale</dt>
+        <dd id="fiche-matiere-organique"></dd>
+        <dt>Textures favorables</dt>
+        <dd id="fiche-textures"></dd>
+        <dt>Source des valeurs</dt>
+        <dd id="fiche-source"></dd>
+      </dl>
+      <p id="avertissement-verification" class="note" hidden>Ces valeurs sont indicatives : elles doivent encore être vérifiées avec le formateur d'agronomie.</p>
+       <a class="bouton" href="a-propos.html">Auteur</a>
+    </section>
   </main>
 
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · Ulrich Konan</p>
   </footer>
 </body>
 </html>

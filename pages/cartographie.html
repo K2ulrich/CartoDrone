@@ -10,20 +10,30 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header class="pourtous">
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+ <header class="pourtous">
+  <a href="../index.html">CartoDrone</a>
+
+  <button class="bouton-menu" type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="menu-principal">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="menu-principal" aria-label="Menu principal">
+  <ul>
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
+    <li><a href="fosse.html">Fosse pédologique</a></li>
+    <li><a href="analyses.html">Analyses du sol</a></li>
+    <li><a href="recommandation.html">Recommandation</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+</header>
   <main>
 
     <!-- TODO :
@@ -44,7 +54,7 @@
           </video>
           <figcaption>Capsule vidéo : la cartographie de la parcelle</figcaption>
         </figure>
-        <img src="../images/carto.jpg" width="400" height="400" alt="Agriculteur  qui pilote un drone avec son téléphone">
+        <img src="../images/carto.png" width="400" height="400" alt="carte extraite du point relevé au garmin GPS">
       </div>
     </section>
 
@@ -71,8 +81,8 @@
         <h2>Ressource web</h2>
         <p>Documentation officielle de QGIS pour apprendre à manipuler les cartes.</p>
         <a class="cours" href="https://fr.wikipedia.org/wiki/Cartographie">Consulter les ressources</a>
-        <a class="bouton" href="pages/fosse.html">Voir la fosse pedologique</a>
       </section>
+              <a class="bouton-suite" href="fosse.html">Voir la fosse pedologique</a>
     </div>
   </main>
   <footer>

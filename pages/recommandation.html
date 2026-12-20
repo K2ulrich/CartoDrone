@@ -12,19 +12,30 @@
 </head>
 <body>
   <header class="pourtous">
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <a href="../index.html">CartoDrone</a>
+
+  <button class="bouton-menu" type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="menu-principal">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="menu-principal" aria-label="Menu principal">
+  <ul>
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="cartographie.html">Cartographie</a></li>
+    <li><a href="fosse.html">Fosse pédologique</a></li>
+    <li><a href="analyses.html">Analyses du sol</a></li>
+    <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+  </nav>
+</header>
 
   <main>
 
@@ -36,7 +47,7 @@
       la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
     -->
 
-    <section class="outils-recommandation">
+    <section class="outil-recommandation">
       <h1>Cette culture peut-elle réussir sur mon sol ?</h1>
       <p>Sélectionnez une culture : l'outil compare ses besoins aux résultats des analyses de la parcelle.</p>
 
@@ -126,8 +137,8 @@
         <dd id="fiche-source"></dd>
       </dl>
       <p id="avertissement-verification" class="note" hidden>Ces valeurs sont indicatives : elles doivent encore être vérifiées avec le formateur d'agronomie.</p>
-       <a class="bouton" href="a-propos.html">Auteur</a>
     </section>
+    <a class="bouton-suite" href="a-propos.html">Auteur</a>
   </main>
 
   <footer>

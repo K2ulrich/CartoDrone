@@ -11,19 +11,29 @@
 </head>
 <body>
   <header class="pourtous">
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <a href="../index.html">CartoDrone</a>
+
+  <button class="bouton-menu" type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="menu-principal">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="menu-principal" aria-label="Menu principal">
+  <ul>
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="cartographie.html">Cartographie</a></li>
+    <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
+    <li><a href="analyses.html">Analyses du sol</a></li>
+    <li><a href="recommandation.html">Recommandation</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+</header>
   <main>
 
     <!-- TODO :
@@ -71,8 +81,8 @@
         <h2>Ressource web</h2>
         <p>Fiche de description d'un profil de sol, pour apprendre à reconnaître les horizons.</p>
         <a class="cours" href="https://fr.wikipedia.org/wiki/Profil_de_sol">Consulter les ressources</a>
-        <a class="bouton" href="pages/analyses.html">Voir les analyses du sol</a>
       </section>
+              <a class="bouton-suite" href="analyses.html">Voir les analyses du sol</a>
     </div>
   </main>
 

@@ -38,5 +38,80 @@ if (boutonMenu !== null && menuPrincipal !== null) {
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
+const formulaireContact = document.querySelector(".contact-form");
 
-// ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
+if (formulaireContact !== null) {
+  const champNom = document.getElementById("nom");
+  const champEmail = document.getElementById("email");
+  const champTelephone = document.getElementById("telephone");
+  const champProfession = document.getElementById("profession");
+  const champObjet = document.getElementById("objet");
+  const champMessage = document.getElementById("message");
+
+  // Crée (une seule fois) une zone de message sous le formulaire
+  let zoneMessage = formulaireContact.querySelector(".message-contact");
+  if (zoneMessage === null) {
+    zoneMessage = document.createElement("p");
+    zoneMessage.className = "message-contact";
+    zoneMessage.setAttribute("role", "alert");
+    formulaireContact.appendChild(zoneMessage);
+  }
+
+  // Vérifie que le numéro de téléphone contient au moins 8 chiffres
+  function telephoneValide(valeur) {
+    const chiffres = valeur.replace(/\D/g, "");
+    return chiffres.length >= 8;
+  }
+
+  formulaireContact.addEventListener("submit", (evenement) => {
+    zoneMessage.textContent = "";
+    zoneMessage.classList.remove("succes", "erreur");
+
+    // Validation simple côté client
+    if (champNom.value.trim().length < 2) {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Merci d'indiquer votre nom.";
+      zoneMessage.classList.add("erreur");
+      champNom.focus();
+      return;
+    }
+    if (!champEmail.value.includes("@") || !champEmail.value.includes(".")) {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Merci d'indiquer une adresse e-mail valide.";
+      zoneMessage.classList.add("erreur");
+      champEmail.focus();
+      return;
+    }
+    if (!telephoneValide(champTelephone.value)) {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Le numéro de téléphone doit contenir au moins 8 chiffres.";
+      zoneMessage.classList.add("erreur");
+      champTelephone.focus();
+      return;
+    }
+    if (champProfession.value.trim() === "") {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Merci d'indiquer votre profession.";
+      zoneMessage.classList.add("erreur");
+      champProfession.focus();
+      return;
+    }
+    if (champObjet.value.trim() === "") {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Merci d'indiquer l'objet de votre demande.";
+      zoneMessage.classList.add("erreur");
+      champObjet.focus();
+      return;
+    }
+    if (champMessage.value.trim().length < 10) {
+      evenement.preventDefault();
+      zoneMessage.textContent = "Votre message doit contenir au moins 10 caractères.";
+      zoneMessage.classList.add("erreur");
+      champMessage.focus();
+      return;
+    }
+
+    // Si on arrive ici, tout est valide : on ne fait PAS preventDefault().
+    // Le formulaire se soumet naturellement vers FormSubmit et l'e-mail part.
+  });
+}

@@ -1,35 +1,31 @@
 # Rapport : la cartographie de la parcelle par drone
 
-> Remplacez chaque ligne en italique par votre texte, puis supprimez ce message.
-
 ## Objectifs de la mission
 
-*Ce que la carte doit permettre de voir ou de mesurer.*
+- Produire la carte de la parcelle par drone.
+- Mesurer la surface de la parcelle en hectares : cette valeur (`surfaceHa` dans `js/donnees.js`) sert à calculer les apports pour la parcelle dans l'outil de recommandation.
+- Repérer la zone où la fosse pédologique a été creusée.
 
 ## Matériel
 
-*Drone (modèle, capteur), GPS, logiciels de planification et de traitement.*
+| Usage | Matériel |
+| Voler et photographier | Drone |
+| Relever les coordonnées | GPS Garmin |
+| Visualiser les données GPS, la zone et la hauteur de vol | Garmin BaseCamp |
+| Traiter les données et construire la carte | QGIS |
 
-## Planification de la mission
-
-*Zone à couvrir, hauteur de vol, recouvrement longitudinal et latéral, vitesse, plan de vol (capture d'écran), météo, réglementation et sécurité.*
-
-## Collecte des données
-
-*Date, durée du vol, nombre de photos, points relevés au GPS (points de contrôle).*
 
 ## Traitement des données
 
-*Logiciel, étapes (assemblage des photos, orthomosaïque…), difficultés.*
+- **Visualisation** : les données du GPS sont visualisées dans Garmin BaseCamp (zone, points, hauteur de vol).
+- **Cartographie** : les coordonnées sont importées dans QGIS.
+
 
 ## Résultats
 
-*La carte obtenue (image), la surface de la parcelle avec le détail du calcul, ce que la carte montre.*
+- **La carte obtenue** :
+- **La surface de la parcelle** :
 
 ## Limites et améliorations
 
-*Ce qui n'a pas marché, ce que vous feriez autrement.*
-
-## Annexes
-
-*Plan de vol, relevés GPS, captures d'écran.*
+La batterie du GPS Garmin se decharge rapidement

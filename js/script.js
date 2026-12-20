@@ -20,6 +20,21 @@
 
 // ===== MENU =====
 
+const boutonMenu = document.querySelector(".bouton-menu");
+const menuPrincipal = document.querySelector(".pourtous nav");
+
+if (boutonMenu !== null && menuPrincipal !== null) {
+  boutonMenu.addEventListener("click", () => {
+    const estOuvert = menuPrincipal.classList.toggle("ouvert");
+
+    // Accessibilité : on indique l'état du menu
+    boutonMenu.setAttribute("aria-expanded", estOuvert ? "true" : "false");
+    boutonMenu.setAttribute(
+      "aria-label",
+      estOuvert ? "Fermer le menu" : "Ouvrir le menu"
+    );
+  });
+}
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 

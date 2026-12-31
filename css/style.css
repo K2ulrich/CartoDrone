@@ -31,7 +31,6 @@
   --couleur-texte-boutons: #000000;
 
   --police: "Inter", system-ui, sans-serif;
-  --epaisseur-regular: 400;
   --epaisseur-bold: 700;
 
   --taille-logo: 32px;
@@ -41,12 +40,10 @@
   --taille-sous-titre: 24px;
   --taille-titre-48px: 48px;
   --taille-titre-64px: 64px;
-  --taille-titre-96px: 96px;
 
   --rayon: 8px;
   --transition: 0.3s ease;
 }
-
 
 /* ===== BASE ===== */
 
@@ -56,7 +53,6 @@
     box-sizing: border-box;
 }
 
-/* ===== EN-TÊTE ET MENU ===== */
 body {
   font-family: var(--police);
   background-color: var(--fond-page);
@@ -84,7 +80,6 @@ img {
   gap: 12px;
   background-color: var(--fond-entete);
   padding: 16px 20px;
-  position: relative;
 }
 
 .pourtous > a {
@@ -267,8 +262,8 @@ main {
   color: var(--fond-page);
   text-decoration: underline;
 }
-/* ===== PAGE À PROPOS ===== */
 
+/* ===== PAGE À PROPOS ===== */
 .a-propos {
   margin-bottom: 40px;
 }
@@ -289,8 +284,9 @@ main {
 
 .a-propos .auteur-texte {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-direction: column;   /* ← les <p> s'empilent verticalement */
+  gap: 50px;
+  flex: 1;
 }
 
 .a-propos .auteur-texte p {
@@ -320,8 +316,8 @@ main {
   transform: translateY(-2px);
   filter: brightness(0.95);
 }
-/* ===== PAGES TERRAIN (cartographie, fosse, analyses) ===== */
 
+/* ===== PAGES TERRAIN (cartographie, fosse, analyses) ===== */
 .terrain,
 .methode,
 .ressource {
@@ -361,7 +357,7 @@ main {
   object-fit: cover;
 }
 
-/* Bouton lecture vert centré (décoratif, au-dessus de la vidéo) */
+/* Bouton lecture vert centré (décoratif) */
 .capsule-video::after {
   content: "▶";
   position: absolute;
@@ -469,9 +465,7 @@ main {
   filter: brightness(0.95);
 }
 
-/* ===== FORMULAIRES ===== */
 /* ===== PAGE CONTACT ===== */
-
 .contact {
   margin-bottom: 40px;
 }
@@ -557,8 +551,8 @@ footer {
   padding: 16px 20px;
   font-size: 14px;
 }
-/* ===== PAGE RECOMMANDATION ===== */
 
+/* ===== PAGE RECOMMANDATION ===== */
 .outil-recommandation,
 #resultat,
 #fiche-culture {
@@ -761,23 +755,51 @@ footer {
   filter: brightness(0.95);
 }
 
-/* ===== RESPONSIVE ===== */
-/* Tablette */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ----- Tablette : min-width 768px ----- */
 @media (min-width: 768px) {
+
+  /* --- En-tête : menu en ligne, hamburger masqué --- */
   .pourtous {
     padding: 20px 40px;
   }
 
+  .bouton-menu {
+    display: none;
+  }
+
+  .pourtous nav {
+    display: block;
+    width: auto;
+  }
+
+  .pourtous nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .pourtous nav a {
+    padding: 0;
+  }
+
+  /* --- Contenu centré --- */
   main {
     max-width: 1100px;
     margin: 0 auto;
     padding: 40px 40px 60px;
   }
 
+  /* --- Hero : texte + image côte à côte --- */
   .hero {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 40px;
   }
 
   .hero div {
@@ -787,8 +809,10 @@ footer {
   .hero img {
     width: 420px;
     max-height: none;
+    flex-shrink: 0;
   }
 
+  /* --- Process : 3 cartes en ligne --- */
   .process ul {
     flex-direction: row;
     align-items: stretch;
@@ -800,10 +824,10 @@ footer {
   }
 
   .process .carte {
-    flex: 1; 
+    flex: 1;
   }
 
-  /* À propos : image à gauche, texte à droite */
+  /* --- À propos : image à gauche, texte à droite --- */
   .a-propos .auteur {
     flex-direction: row;
     align-items: flex-start;
@@ -815,16 +839,25 @@ footer {
     width: 300px;
     max-width: none;
   }
-
-  .a-propos .auteur-texte {
-    flex: 1;
-    padding-top: 8px;
-  }
-
   .a-propos .auteur-texte p {
     font-size: 18px;
   }
-    /* Contact : grille 2 colonnes */
+  @media (min-width: 768px) {
+  .a-propos .auteur {
+    flex-direction: row;        /* image | texte */
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .a-propos .auteur-texte {
+    flex: 1;
+    display: flex;
+    flex-direction: column;     /* ← on garde column ici ! */
+    padding-top: 0;
+  }
+}
+
+  /* --- Contact : grille 2 colonnes --- */
   .contact-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -832,7 +865,6 @@ footer {
     row-gap: 4px;
   }
 
-  /* Champs pleine largeur : objet, message et bouton */
   .contact-form label[for="objet"],
   .contact-form label[for="message"],
   .contact-form #objet,
@@ -845,7 +877,8 @@ footer {
     justify-self: center;
     margin-top: 16px;
   }
-    /* Terrain : vidéo + image côte à côte */
+
+  /* --- Terrain : vidéo + image côte à côte --- */
   .medias {
     flex-direction: row;
     align-items: stretch;
@@ -858,7 +891,7 @@ footer {
     width: 50%;
   }
 
-  /* Bas de page : étapes à gauche, ressource à droite */
+  /* --- Bas de page : étapes à gauche, ressource à droite --- */
   .etapes-et-ressource {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -871,12 +904,19 @@ footer {
     margin-bottom: 0;
   }
 
-  /* La carte "Ressource" ne fait pas toute la largeur : bouton en dessous */
   .ressource {
     max-width: 340px;
     justify-self: end;
   }
-    .outil-recommandation h1 {
+
+  .bouton-suite {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+  }
+
+  /* --- Recommandation : formulaire en ligne --- */
+  .outil-recommandation h1 {
     font-size: var(--taille-titre-64px);
   }
 
@@ -905,6 +945,7 @@ footer {
     order: 2;
   }
 
+  /* --- Fiche culture : grille 2 colonnes --- */
   .fiche {
     grid-template-columns: 200px 1fr;
     gap: 8px 24px;
@@ -913,17 +954,26 @@ footer {
   .fiche dt {
     margin-top: 0;
   }
-    .bouton-suite {
-    display: block;
-    width: fit-content;
-    margin-left: auto;
-  }
+}
+
+/* ----- Desktop : min-width 1024px ----- */
+@media (min-width: 1024px) {
+
+  main {
+    max-width: 1200px;
+    padding: 60px 60px 80px;
   }
 
-/* Desktop */
-@media (min-width: 1024px) {
+  .pourtous {
+    padding: 24px 60px;
+  }
+
   .hero h1 {
     font-size: var(--taille-titre-64px);
+  }
+
+  .hero img {
+    width: 520px;
   }
 
   .process h2 {
@@ -933,7 +983,7 @@ footer {
   .process .carte h3 {
     font-size: var(--taille-texte-grand);
   }
-}
+
   .a-propos .auteur img {
     width: 380px;
   }
@@ -941,10 +991,11 @@ footer {
   .a-propos .auteur-texte p {
     font-size: var(--taille-texte);
   }
-    .terrain h1 {
+
+  .terrain h1 {
     font-size: var(--taille-titre-64px);
   }
-  
+}
 
 /* ===== RÉDUIRE LES ANIMATIONS ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -954,5 +1005,6 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

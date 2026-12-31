@@ -36,7 +36,7 @@ if (boutonMenu !== null && menuPrincipal !== null) {
   });
 }
 
-// ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
+// ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
 
 const formulaireContact = document.querySelector(".contact-form");
 
@@ -113,5 +113,172 @@ if (formulaireContact !== null) {
 
     // Si on arrive ici, tout est valide : on ne fait PAS preventDefault().
     // Le formulaire se soumet naturellement vers FormSubmit et l'e-mail part.
+  });
+}
+
+// ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
+
+const formulaireReco = document.getElementById("formulaire-recommandation");
+
+if (formulaireReco !== null) {
+  const champCulture = document.getElementById("choix-culture");
+  const infoParcelle = document.getElementById("info-parcelle");
+  const messageErreur = document.getElementById("message-erreur");
+  const sectionResultat = document.getElementById("resultat");
+  const sectionFiche = document.getElementById("fiche-culture");
+
+  // On affiche tout de suite le nom de la parcelle analysée
+  if (infoParcelle !== null && typeof analyseSol !== "undefined") {
+    infoParcelle.textContent = analyseSol.parcelle !== null
+      ? analyseSol.parcelle
+      : "données à renseigner dans js/donnees.js";
+  }
+
+  // Retrouve une culture par son id dans le tableau besoinsCultures
+  function trouverCulture(id) {
+    return besoinsCultures.find((culture) => culture.id === id) || null;
+  }
+
+  // Formate un nombre en kg/ha (arrondi à l'entier)
+  function formaterKg(valeur) {
+    return Math.round(valeur) + " kg/ha";
+  }
+
+  // Quantité à ajouter pour la parcelle entière (kg)
+  function quantiteParcelle(besoinParHa, solParHa, surfaceHa) {
+    const manqueParHa = Math.max(0, besoinParHa - solParHa);
+    return Math.round(manqueParHa * surfaceHa);
+  }
+
+  // Remplit une ligne du tableau (azote, phosphore, potassium)
+  function remplirLigne(prefixe, sol, besoin, surfaceHa) {
+    const manque = Math.max(0, besoin - sol);
+
+    document.getElementById(prefixe + "-sol").textContent = Math.round(sol) + " kg/ha";
+    document.getElementById(prefixe + "-besoin").textContent = Math.round(besoin) + " kg/ha";
+
+    const statut = document.getElementById(prefixe + "-statut");
+    if (manque === 0) {
+      statut.textContent = "Suffisant";
+      statut.classList.add("statut-ok");
+    } else {
+      statut.textContent = "Manque " + Math.round(manque) + " kg/ha";
+      statut.classList.add("statut-manque");
+    }
+
+    document.getElementById(prefixe + "-parcelle").textContent =
+      quantiteParcelle(besoin, sol, surfaceHa) + " kg";
+  }
+
+  // Vérifie si la culture peut réussir dans les conditions actuelles
+  function evaluerVerdict(culture) {
+    const problemes = [];
+
+    if (analyseSol.ph < culture.phMin || analyseSol.ph > culture.phMax) {
+      problemes.push("pH hors plage (" + analyseSol.ph + " au lieu de " +
+        culture.phMin + "–" + culture.phMax + ")");
+    }
+    if (analyseSol.matiereOrganique < culture.matiereOrganiqueMin) {
+      problemes.push("matière organique insuffisante (" + analyseSol.matiereOrganique +
+        " % < " + culture.matiereOrganiqueMin + " %)");
+    }
+    if (!culture.textures.includes(analyseSol.texture)) {
+      problemes.push("texture " + analyseSol.texture + " peu adaptée");
+    }
+
+    if (problemes.length === 0) {
+      return {
+        titre: "✅ " + culture.nom + " peut réussir sur ce sol",
+        detail: "Le pH, la matière organique et la texture sont compatibles."
+      };
+    }
+    return {
+      titre: "⚠️ " + culture.nom + " est déconseillée en l'état",
+      detail: "Points à corriger : " + problemes.join(" ; ") + "."
+    };
+  }
+
+  // Affiche le résultat complet (verdict + tableau + note)
+  function afficherResultat(culture) {
+    const surfaceHa = analyseSol.surfaceHa;
+
+    document.getElementById("resultat-culture").textContent = culture.nom;
+
+    const verdict = evaluerVerdict(culture);
+    document.getElementById("verdict-titre").textContent = verdict.titre;
+    document.getElementById("verdict-detail").textContent = verdict.detail;
+
+    remplirLigne("azote", analyseSol.azote, culture.azote, surfaceHa);
+    remplirLigne("phosphore", analyseSol.phosphore, culture.phosphore, surfaceHa);
+    remplirLigne("potassium", analyseSol.potassium, culture.potassium, surfaceHa);
+
+    const noteMO = document.getElementById("note-matiere-organique");
+    if (analyseSol.matiereOrganique < culture.matiereOrganiqueMin) {
+      noteMO.textContent = "Matière organique : " + analyseSol.matiereOrganique +
+        " % — il faudrait au moins " + culture.matiereOrganiqueMin +
+        " %. Envisagez un apport de compost ou de fumier.";
+    } else {
+      noteMO.textContent = "Matière organique : " + analyseSol.matiereOrganique +
+        " % — suffisante pour cette culture.";
+    }
+
+    sectionResultat.hidden = false;
+  }
+
+  // Affiche la fiche technique de la culture
+  function afficherFiche(culture) {
+    document.getElementById("fiche-nom-scientifique").textContent = culture.nomScientifique;
+    document.getElementById("fiche-rendement").textContent = culture.rendementVise + " t/ha";
+    document.getElementById("fiche-ph").textContent = culture.phMin + " – " + culture.phMax;
+    document.getElementById("fiche-matiere-organique").textContent =
+      culture.matiereOrganiqueMin + " % minimum";
+    document.getElementById("fiche-textures").textContent = culture.textures.join(", ");
+    document.getElementById("fiche-source").textContent = culture.source;
+
+    const avertissement = document.getElementById("avertissement-verification");
+    avertissement.hidden = !culture.aVerifier;
+
+    sectionFiche.hidden = false;
+  }
+
+  // Masque les erreurs et les résultats précédents
+  function reinitialiser() {
+    messageErreur.hidden = true;
+    messageErreur.textContent = "";
+    sectionResultat.hidden = true;
+    sectionFiche.hidden = true;
+  }
+
+  formulaireReco.addEventListener("submit", (evenement) => {
+    evenement.preventDefault();
+    reinitialiser();
+
+    const idChoisi = champCulture.value;
+    if (idChoisi === "") {
+      messageErreur.textContent = "Veuillez choisir une culture.";
+      messageErreur.hidden = false;
+      return;
+    }
+
+    const culture = trouverCulture(idChoisi);
+    if (culture === null) {
+      messageErreur.textContent = "Culture inconnue.";
+      messageErreur.hidden = false;
+      return;
+    }
+
+    // Vérifie que les données du sol sont bien renseignées
+    if (analyseSol.surfaceHa === null || analyseSol.azote === null ||
+        analyseSol.phosphore === null || analyseSol.potassium === null ||
+        analyseSol.ph === null || analyseSol.matiereOrganique === null ||
+        analyseSol.texture === null) {
+      messageErreur.textContent =
+        "Les données du sol ne sont pas encore renseignées dans js/donnees.js.";
+      messageErreur.hidden = false;
+      return;
+    }
+
+    afficherResultat(culture);
+    afficherFiche(culture);
   });
 }
